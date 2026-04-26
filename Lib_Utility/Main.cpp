@@ -2,6 +2,13 @@
 #include <Windows.h>
 #include <utility>
 
+//pair часто используют, чтобы вернуть два значения из функции.
+std::pair<int, int> getMinMax(int a, int b) {
+	if (a < b)
+		return std::make_pair(a, b);
+	else
+		return std::make_pair(b, a);
+}
 
 //std::forward
 // две версии функции
@@ -37,6 +44,18 @@ int main()
 	std::cout << "Пример использования std::make_pair:\n";
 	auto anotherPair = std::make_pair(21.9, true);
 	std::cout << "First: " << anotherPair.first << ", Second: " << anotherPair.second << "\n";
+	//использование функции для получения минимального и максимального значения из двух чисел:
+	// функция getMinMax возвращает пару, где first - минимальное значение, а second - максимальное.
+	std::cout << "Получение минимального и максимального значения из двух чисел:\n";
+	auto result = getMinMax(5, 2);
+	std::cout << "min: " << result.first
+		<< ", max: " << result.second << "\n";
+	//работа с массивами:
+	std::cout << "Работа с массивами:\n";
+	std::pair<int, int> arr[3] = {{1, 10},{2, 20},{3, 30}};
+	for (int i = 0; i < 3; i++) {
+		std::cout <<"Первое значение: " << arr[i].first << ", Второе значение: " << arr[i].second << "\n";
+	}
 
 
 	//std::move - Функция для передачи владения ресурсами, позволяющая оптимизировать производительность.
